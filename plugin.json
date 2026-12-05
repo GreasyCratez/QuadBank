@@ -1,0 +1,28 @@
+{
+  "name": "QuadBank",
+  "manufacturer": "GreasyCratez",
+  "version": "0.1.1",
+  "format": "vst2",
+  "kind": "effect",
+  "uid": "QBk4",
+  "numInputs": 2,
+  "numOutputs": 2,
+  "category": "Effect",
+  "shortName": "QuadBank",
+  "knobs": [
+    { "parameter": 1, "label": "Sweep" },
+    { "parameter": 3, "label": "Reso" },
+    { "parameter": 7, "label": "Mix" }
+  ],
+  "shiftKnobs": [
+    { "parameter": 2, "label": "Spread" },
+    { "parameter": 4, "label": "Drive" },
+    { "parameter": 5, "label": "Routing" }
+  ],
+  "file32": "VST/quadbank-arm32.so",
+  "file64": "VST/quadbank-arm64.so",
+  "description": "Four LTC1060-style filterbanks (eight resonant filters) in one box, modelled on the four-bank modular filterbank: parallel, stereo or serial up to 96 dB/oct, a patch bay crossing every bank's outputs, ADSRs and LFOs, sidechain inputs, sweep and spread macros.",
+  "author": "GreasyCratez",
+  "url": "https://github.com/GreasyCratez/QuadBank",
+  "license": "MIT"
+}
