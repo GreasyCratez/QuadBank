@@ -140,6 +140,13 @@ From [tested.json](tested.json):
 Clone the [Akai MPC Plugin SDK](https://github.com/inmusic-software/mpc-plugin-builder-sdk), then clone this repo
 into its `plugins/QuadBank` folder. Run `python tools/build_all.py` (Python with Pillow).
 
+## Contact
+
+Found a bug? Open an issue here with the plugin version, your MPC model and MPC OS version.
+Anything else: [support@greasy.wtf](mailto:support@greasy.wtf). Announcements:
+[X @GreasyCratez](https://x.com/GreasyCratez) and [Instagram @greasy.wtf](https://instagram.com/greasy.wtf).
+All GreasyCratez plugins: [greasy.wtf/?Cratez](https://greasy.wtf/?Cratez).
+
 ## Licence
 
 MIT ([LICENSE](LICENSE)). All DSP is original and shared with DualBank 2 (same licence). The skin uses Barlow Semi
