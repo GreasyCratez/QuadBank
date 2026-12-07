@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "quadbank",
+  "kind": "effect",
+  "style": "filter-eq",
+  "family": "Filter",
+  "tags": ["filter", "multiband", "sidechain", "modulation", "modular"],
+  "clap": ["audio-effect", "filter", "stereo"],
+  "vst3": "Fx|Filter"
+}
