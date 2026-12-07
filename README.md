@@ -154,6 +154,6 @@ Condensed and Sedgwick Ave (SIL Open Font License, `tools/fonts/`). Built with t
 
 ## Changes
 
-* **0.1.2** (2026-12-06): level-matched against bypass (trims only: Volume set in the loud programs); not installed.
+* **0.1.2** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (Volume set in the loud programs).
 * **0.1.1** First release. Knobs drawn in the shape and colours of the original hardware.
 * **0.1.0** First build (not released).
