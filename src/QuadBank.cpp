@@ -373,16 +373,16 @@ private:
         progv("Formant Choir", { all(bLbh1, 0, 0, 0, 0), all(bLbh2, 0, 0, 0, 0), all(bFreq1, 6.15f, 7.15f, 8.05f, 8.45f),
                                  all(bReso1, 6.5f, 6.5f, 6, 6), all(bReso2, 6, 6, 5.5f, 5.5f), all(bLevel, 0, -2, -4, -6),
                                  all(bLfoDepth, 0.6f, -0.5f, 0.5f, -0.4f), all(bLfoSpeed, 1.2f, 1.5f, 1.8f, 2.1f),
-                                 { { kVolume, -3 }, { kDrive, 1 } } });
+                                 { { kVolume, -8.5f }, { kDrive, 1 } } });
         // the four banks in series: 96 dB/oct of lowpass, one sweep knob
         progv("96dB Wall", { all(bLbh1, -5, -5, -5, -5), all(bLbh2, -5, -5, -5, -5), all(bFreq1, 7, 7, 7, 7),
                              all(bReso1, 4, 3.5f, 3, 4.5f), all(bPan, 0, 0, 0, 0),
-                             { { kRouting, kSerial4 }, { kSweep, -0.5f }, { kDrive, 0.5f } } });
+                             { { kRouting, kSerial4 }, { kSweep, -0.5f }, { kDrive, 0.5f }, { kVolume, -14.5f } } });
         // L and R each through two notch banks with LFOs at different speeds
         progv("Stereo Phaser", { all(bLbh1, -5, 5, -5, 5), all(bLbh2, -5, 5, -5, 5), all(bCorr1, 5, 5, 5, 5), all(bCorr2, 5, 5, 5, 5),
                                  all(bHarmonics, 3, 3, 3, 3), all(bFreq1, 6.6f, 7.4f, 6.8f, 7.6f), all(bReso1, 4, 4, 4, 4),
                                  all(bLfoSpeed, 1.4f, 1.9f, 1.6f, 2.2f), all(bLfoDepth, 2, 2, 2, 2), all(bPan, -100, -100, 100, 100),
-                                 { { kRouting, kSerialLR } } });
+                                 { { kRouting, kSerialLR }, { kVolume, -10.5f } } });
         // every bank's AR opens on its own clock division: a four-band rhythmic gate
         progv("Band Gate Groove", { all(bVca, 1, 1, 1, 1), all(bClkTrig, 2, 2, 2, 2), all(bArA, 0.2f, 0.4f, 0.2f, 0.6f),
                                     all(bArR, 2.2f, 1.6f, 1.2f, 2.6f), all(bReso1, 5, 6, 6, 5),
@@ -398,12 +398,12 @@ private:
         progv("Twin Acid", { all(bLbh1, -5, -5, -5, -5), all(bLbh2, -5, -5, -5, -5), all(bFreq1, 5.6f, 5.9f, 6.1f, 6.4f),
                              all(bReso1, 7.5f, 6, 7.5f, 6), all(bAd1, 3.5f, 2.5f, 3, 2), all(bA, 0.2f, 0.2f, 0.2f, 0.2f),
                              all(bD, 2.5f, 2.5f, 1.8f, 1.8f), all(bS, 1.5f, 1.5f, 1, 1), all(bPan, -100, -100, 100, 100),
-                             { { kRouting, kTwinChain }, { kDrive, 1.5f }, { kVolume, -4 } } });
+                             { { kRouting, kTwinChain }, { kDrive, 1.5f }, { kVolume, -16 } } });
         // a cascade of rising highpass stages, every tap mixed: a bright shimmering staircase
         progv("Cascade Shimmer", { all(bLbh1, 5, 5, 5, 5), all(bLbh2, 0, 0, 0, 0), all(bFreq1, 6.8f, 7.4f, 8, 8.6f),
                                    all(bReso1, 5, 5.5f, 6, 6.5f), all(bLfoDepth, 0.8f, 0.8f, 0.8f, 0.8f),
                                    all(bLfoSpeed, 1.0f, 1.3f, 1.7f, 2.2f), all(bLevel, 0, -2, -3, -4),
-                                   { { kRouting, kCascade }, { kVolume, -2 } } });
+                                   { { kRouting, kCascade }, { kVolume, 6 } } });
         // DualBank SC Send on the kick: four bands pump at four release times
         progv("Kick Pump SC1", { all(bVca, 1, 1, 1, 1), all(bArTrig, kSrcSc, kSrcSc, kSrcSc, kSrcSc),
                                  all(bArA, 3.4f, 3.0f, 2.6f, 2.2f), all(bArR, 0, 0, 0, 0) });
@@ -413,13 +413,13 @@ private:
                                   all(bVca, 1, 1, 1, 1), all(bClkTrig, 3, 3, 3, 3), all(bArR, 2.2f, 2.6f, 3.0f, 3.4f),
                                   all(bAdsrTrig, 0, kSrcLfo + 0, kSrcLfo + 1, kSrcLfo + 2), all(bArTrig, 0, kSrcAdsr + 0, kSrcAdsr + 1, kSrcAdsr + 2),
                                   all(bLfoSpeed, 3.4f, 3.8f, 4.2f, 2.9f), all(bLfoMode, 1, 1, 1, 1),
-                                  { { kNoise, 1.5f }, { kVolume, -12 }, { kClkDiv, 3 }, { kClkGate, 15 } } });
+                                  { { kNoise, 1.5f }, { kVolume, -17.5f }, { kClkDiv, 3 }, { kClkGate, 15 } } });
         // BENT (REV GC-7): the box after a circuit bender got to it
         progv("Bent: Octopus Ink", { { { kBend, 1 }, { kBTouch, 80 }, { kBXfm, 55 }, { kBLeak, 40 } },
                                      all(bReso1, 7, 7, 6.5f, 6.5f), all(bLbh1, 0, 0, 0, 0), { { kVolume, -4 } } });
         progv("Bent: Eight-Arm Clock", { { { kBend, 1 }, { kBClkSkew, 100 }, { kClkFeed, 6 }, { kRouting, kSerial4 } },
-                                         all(bFreq1, 5.6f, 5.8f, 6.0f, 6.2f), all(bReso1, 5, 5, 5, 5), all(bPan, 0, 0, 0, 0) });
-        progv("Bent: Deep Sea Scream", { { { kBend, 1 }, { kBLoop, 95 }, { kBRail, 1 }, { kBChaos, 60 }, { kVolume, -8 } },
+                                         all(bFreq1, 5.6f, 5.8f, 6.0f, 6.2f), all(bReso1, 5, 5, 5, 5), all(bPan, 0, 0, 0, 0), { { kVolume, -4.5f } } });
+        progv("Bent: Deep Sea Scream", { { { kBend, 1 }, { kBLoop, 95 }, { kBRail, 1 }, { kBChaos, 60 }, { kVolume, -14 } },
                                          all(bReso1, 6.5f, 7, 7, 6.5f), all(bLfoDepth, 1.5f, -1.5f, 1.5f, -1.5f) });
         progv("Bent: Dying Battery", { { { kBend, 1 }, { kBRail, 2 }, { kBLeak, 70 }, { kBTouch, 30 }, { kDrive, 2 }, { kVolume, -4 } } });
     }
