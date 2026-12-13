@@ -15,6 +15,7 @@
 // F6 PATCH (the patch bay, one row of jacks per bank) + BENT + CALIB. Every knob row is one Q-Link bank of four.
 
 #include "mpc_plugin.h"
+#include "gc_preset_report.h"   // the MPC's knobs follow a preset pick
 #include "quad_engine.h"
 #include "scbus.h"
 
@@ -303,7 +304,7 @@ private:
         info.name = "QuadBank";
         info.vendor = "GreasyCratez";                 // must match plugin.json "manufacturer"
         info.uniqueId = MPC_FOURCC('Q', 'B', 'k', '4');
-        info.version = 1001;                      // 0.1.1: knobs in the hardware's shape and colours
+        info.version = 1030;
         info.isInstrument = false;
         info.numInputs = 2;
         info.numOutputs = 2;
@@ -432,4 +433,4 @@ private:
     float fs_ = 44100.0f;
 };
 
-MPC_PLUGIN_ENTRY(QuadBank)
+GC_PLUGIN_ENTRY(QuadBank)

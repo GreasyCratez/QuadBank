@@ -157,6 +157,7 @@ Condensed and Sedgwick Ave (SIL Open Font License, `tools/fonts/`). Built with t
 
 ## Changes
 
+* **0.1.3** (2026-12-12): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.2** (2026-12-06): Level-matched: switching it on no longer jumps in volume against the dry signal (Volume set in the loud programs).
 * **0.1.1** First release. Knobs drawn in the shape and colours of the original hardware.
 * **0.1.0** First build (not released).
