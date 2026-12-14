@@ -33,7 +33,6 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_SEMI = os.path.join(HERE, "fonts", "BarlowSemiCondensed-SemiBold.ttf")
 FONT_MED = os.path.join(HERE, "fonts", "BarlowSemiCondensed-Medium.ttf")
-FONT_MARK = os.path.join(HERE, "fonts", "SedgwickAve-Regular.ttf")
 FONT_LIVE = "Titillium Web"           # what the MPC draws value text in
 
 W, HT, SS = 1280, 628, 4
@@ -159,14 +158,29 @@ def text(im, xy, s, size=16, fill=INK, anchor="mm", semi=True, spacing=0.0):
     im.alpha_composite(lyr, (int(round(x)), int(round(y))))
 
 
-def marker(im, xy, s, size, fill, angle=0.0):
-    f = font(FONT_MARK, size * 2)
-    l, t, r, b = f.getbbox(s)
-    lyr = Image.new("RGBA", (r - l + 12, b - t + 12), (0, 0, 0, 0))
-    ImageDraw.Draw(lyr).text((6 - l, 6 - t), s, font=f, fill=rgba(fill))
-    lyr = lyr.rotate(angle, resample=Image.BICUBIC, expand=True)
-    lyr = lyr.resize((max(1, lyr.width // 2), max(1, lyr.height // 2)), Image.LANCZOS)
-    im.alpha_composite(lyr, (int(xy[0] - lyr.width / 2), int(xy[1] - lyr.height / 2)))
+def crate_mark(im, x, y, s, col, a=255):
+    """Our mark's record crate, filled: two sleeves standing in a slatted crate with a hand hole. Top left at x, y; it
+    is 32 x 30 units of s pixels. Drawn at 4 x into a mask and laid on im (RGB or RGBA) in col."""
+    k = 4
+    u = s * k
+    w, h = int(32 * u) + k, int(30 * u) + k
+    m = Image.new("L", (w, h), 0)
+    md = ImageDraw.Draw(m)
+    md.rectangle([6 * u, 0, 26 * u, 6 * u], fill=255)                                     # the sleeves
+    md.rectangle([2 * u, 4 * u, 30 * u, 10 * u], fill=255)
+    md.rectangle([0, 9 * u, 32 * u, 30 * u], fill=255)                                     # the crate
+    for j in range(3):
+        md.rectangle([3 * u, (13 + j * 6) * u, 29 * u, (14.5 + j * 6) * u], fill=0)         # slats
+    md.rounded_rectangle([11 * u, 11 * u, 21 * u, 14 * u], radius=u, fill=0)              # hand hole
+    m = m.resize((max(1, w // k), max(1, h // k)), Image.LANCZOS)
+    m = m.point(lambda v: v * a // 255)
+    pos = (int(round(x)), int(round(y)))
+    if im.mode == "RGBA":
+        lay = Image.new("RGBA", m.size, tuple(col[:3]) + (0,))
+        lay.putalpha(m)
+        im.alpha_composite(lay, pos)
+    else:
+        im.paste(tuple(col[:3]), pos + (pos[0] + m.width, pos[1] + m.height), m)
 
 
 def soft_shadow(im, box, radius, blur, offset=(0, 3), alpha=90, ellipse=False):
@@ -699,7 +713,7 @@ def numeral(im, cx, cy, n, r=34):
 
 
 def brand(im, x, y, size=30, anchor="ra"):
-    """Wordmark: the product name in wide printed capitals, the maker's signature in marker under it."""
+    """Wordmark: the product name in wide printed capitals, the tag line, and our mark (crate and GREASYCRATEZ) under it."""
     s, tg = _S["brand"], _S["tagline"]
     tw = font(FONT_SEMI, size).getlength(s) + 2.2 * (len(s) - 1)
     gw = font(FONT_SEMI, 12).getlength(tg) + 1.6 * (len(tg) - 1)
@@ -707,7 +721,11 @@ def brand(im, x, y, size=30, anchor="ra"):
     xl = x - ww if anchor[0] == "r" else x
     text(im, (xl + ww - tw, y), s, size, INK, anchor="lt", spacing=2.2)
     text(im, (xl + ww - gw, y + size + 4), tg, 12, INK_DIM, anchor="lt", spacing=1.6)
-    marker(im, (xl + ww - 48, y + size + 30), _S["maker"], 17, (178, 34, 34), angle=4)
+    mk, ms, mtr, cs = _S["maker"].upper(), 13, 1.6, 0.5
+    mw = font(FONT_SEMI, ms).getlength(mk) + mtr * (len(mk) - 1)
+    my = y + size + 30
+    text(im, (xl + ww + 4, my), mk, ms, INK, anchor="rm", spacing=mtr)        # +4: line the letters up with the tag line's
+    crate_mark(im, xl + ww + 2 - mw - 9 - 32 * cs, my - 15 * cs - 1, cs, INK)
 
 
 def jack(im, cx, cy, label=None, r=15):
