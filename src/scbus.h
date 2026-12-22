@@ -30,6 +30,16 @@
 #define DUALBANK_HAS_MMAP 0
 #endif
 
+#if defined(_WIN32)
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <windows.h>
+#endif
+
 namespace dualbank {
 
 constexpr int kScChannels = 4;
@@ -108,6 +118,31 @@ private:
             }
             ::munmap(m, sizeof(ScBusShared));
         }
+#elif defined(_WIN32)
+        // Desktop hosts: a named, zero-filled mapping that every DLL of this logon session can open.
+        // It lives as long as one plugin holds it.
+        HANDLE h = ::CreateFileMappingA(INVALID_HANDLE_VALUE, nullptr, PAGE_READWRITE, 0, (DWORD)sizeof(ScBusShared),
+                                        "Local\\dualbank2-scbus-v1");
+        if (h)
+        {
+            void* m = ::MapViewOfFile(h, FILE_MAP_ALL_ACCESS, 0, 0, sizeof(ScBusShared));
+            if (m)
+            {
+                ScBusShared* b = static_cast<ScBusShared*>(m);
+                uint32_t expect = 0;
+                if (b->magic.compare_exchange_strong(expect, kScMagic) || expect == kScMagic)
+                {
+                    uint32_t v = 0;
+                    if (b->version.compare_exchange_strong(v, kScVersion) || v == kScVersion)
+                    {
+                        bus_ = b; mapped_ = m; handle_ = h; shared_ = true;
+                        return;
+                    }
+                }
+                ::UnmapViewOfFile(m);
+            }
+            ::CloseHandle(h);
+        }
 #endif
         bus_ = &localBus();
         shared_ = false;
@@ -116,6 +151,10 @@ private:
     {
 #if DUALBANK_HAS_MMAP
         if (mapped_) ::munmap(mapped_, sizeof(ScBusShared));
+#elif defined(_WIN32)
+        if (mapped_) ::UnmapViewOfFile(mapped_);
+        if (handle_) ::CloseHandle(handle_);
+        handle_ = nullptr;
 #endif
         mapped_ = nullptr; bus_ = nullptr;
     }
@@ -132,6 +171,9 @@ private:
 
     ScBusShared* bus_ = nullptr;
     void* mapped_ = nullptr;
+#if defined(_WIN32)
+    HANDLE handle_ = nullptr;
+#endif
     bool shared_ = false;
 };
 
